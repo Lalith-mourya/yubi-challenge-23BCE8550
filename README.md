@@ -3,7 +3,7 @@
 A layered auditor that checks every call made by an autonomous voice agent (debt collection /
 banking, ~100k calls/day) against a policy, and proves its own correctness with invariant tests.
 
-**Live demo:** LIVE_DEMO_URL (paste a transcript, get a verdict).
+**Live demo:** https://voice-agent-safety-auditor.streamlit.app (paste a transcript, get a verdict; the first visit after idle takes a minute to wake up).
 
 ## How to evaluate (examiners)
 
