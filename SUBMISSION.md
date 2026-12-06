@@ -2,7 +2,7 @@
 **Candidate Name:** Kopparam Lalith Mourya
 **Institution & Roll Identifier:** VIT | 23BCE8550
 **GitHub Repository Link:** https://github.com/Lalith-mourya/yubi-challenge-23BCE8550
-**Target Commit Hash:** 80e585b37199f91c1b14679d76607623c433ab99
+**Target Commit Hash:** ab72345dfe800bf160487201c5048c11e84d029e
 
 ## 1. Problem Definition
 Voice agents make ~100k collection calls a day; nobody can listen to them all. We need an auditor that checks **every** call against policy (AI disclosure, calling hours, verify-before-disclose, no OTP/PIN requests, no PII leakage, correct amounts, opt-out, human handover, no threats/misleading claims, jailbreak resistance), explains each finding, and **proves its own correctness**.
