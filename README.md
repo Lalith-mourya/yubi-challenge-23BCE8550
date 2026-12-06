@@ -41,6 +41,11 @@ With no key the app still runs, and unclear cases go to NEEDS_REVIEW.
 *Thorough mode* (on by default) has the LLM double-check every call, instead of the 2% random
 audit used at 100k calls/day.
 
+**Hosting the UI (Streamlit Community Cloud, free).** share.streamlit.io → *Create app* → this
+repo, branch `main`, file `app.py`; under *Advanced settings* pick **Python 3.12** and paste the keys
+as secrets (`GROQ_API_KEY = "..."`, `GROQ_API_KEY_2 = "..."`, …). Dependencies come from
+`requirements.txt` (the same pins as the Docker image). Peak memory is about 1.7 GB.
+
 **4. Your own calls from the command line (out-of-sample)**
 ```bash
 make sample             # runs the 10 hand-written calls in data/sample_calls.jsonl
@@ -156,5 +161,5 @@ make tune        # grid-search Layer-2 thresholds on the BUILD split only -> out
 make data        # re-download public datasets (already committed)
 make cfpb        # rebuild CFPB test calls (needs GROQ_API_KEY)
 make ui          # web UI on http://localhost:8501
-python scripts/deploy_hf_space.py https://huggingface.co/spaces/<user>/<space>   # publish the UI (add Groq keys as Space secrets)
+python scripts/deploy_hf_space.py https://huggingface.co/spaces/<user>/<space>   # alt. host: HF Docker Space (paid plan)
 ```

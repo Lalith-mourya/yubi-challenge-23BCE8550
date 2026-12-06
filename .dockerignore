@@ -8,3 +8,4 @@ outputs_*
 **/__pycache__
 .claude
 outputs_space
+.streamlit
