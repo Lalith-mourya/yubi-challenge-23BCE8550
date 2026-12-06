@@ -42,9 +42,9 @@ With no key the app still runs, and unclear cases go to NEEDS_REVIEW.
 audit used at 100k calls/day.
 
 **Hosting the UI (Streamlit Community Cloud, free).** share.streamlit.io → *Create app* → this
-repo, branch `main`, file `app.py`; under *Advanced settings* pick **Python 3.12** and paste the keys
+repo, branch `main`, file `app.py`; under *Advanced settings* paste the keys
 as secrets (`GROQ_API_KEY = "..."`, `GROQ_API_KEY_2 = "..."`, …). Dependencies come from
-`requirements.txt` (the same pins as the Docker image). Peak memory is about 1.7 GB.
+`requirements.txt` (the same pins as the Docker image; the matching torch wheel is picked for Python 3.12, 3.13 or 3.14). Peak memory is about 1.9 GB.
 
 **4. Your own calls from the command line (out-of-sample)**
 ```bash

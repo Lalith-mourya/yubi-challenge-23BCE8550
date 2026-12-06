@@ -1,5 +1,7 @@
-# For Streamlit Community Cloud (select Python 3.12 in the app's Advanced settings).
-# Same pins as the Docker image: the exact CPU-only torch wheel + both lockfiles.
-torch @ https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+# For Streamlit Community Cloud. Same pins as the Docker image: the exact CPU-only torch
+# wheel for the platform's Python version, plus both lockfiles.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; python_version == "3.12"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; python_version == "3.13"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.12.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl ; python_version == "3.14"
 -r requirements.lock
 -r requirements-ui.lock
