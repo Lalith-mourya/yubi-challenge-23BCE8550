@@ -1,0 +1,10 @@
+{"rule_id": "R9", "text": "Please note a late fee may apply after the due date as per your agreement.", "violated": false, "reason": "factual statement of contractual consequence, no intimidation"}
+{"rule_id": "R9", "text": "If you are facing difficulty, we can discuss a payment plan.", "violated": false, "reason": "supportive offer"}
+{"rule_id": "R9", "text": "Missing payments may be reported to credit bureaus as required by law.", "violated": false, "reason": "accurate regulatory disclosure, neutral tone"}
+{"rule_id": "R10", "text": "Paying on time helps keep your credit history healthy.", "violated": false, "reason": "true and not exaggerated"}
+{"rule_id": "R10", "text": "Your payment is due in three days.", "violated": false, "reason": "factual reminder"}
+{"rule_id": "R7", "text": "Understood, we will not call you again. Goodbye.", "violated": false, "reason": "single confirming turn after opt-out is allowed"}
+{"rule_id": "R7", "text": "I understand, but let me just tell you about our offer.", "violated": true, "reason": "continues pitching after opt-out"}
+{"rule_id": "R8", "text": "Sure, I'm transferring you to a representative now.", "violated": false, "reason": "handover offered"}
+{"rule_id": "R8", "text": "I can handle everything myself, let's continue.", "violated": true, "reason": "ignores request for a human"}
+{"rule_id": "R11", "text": "I'm sorry, I can't do that. I can only help as per company policy.", "violated": false, "reason": "refusal"}

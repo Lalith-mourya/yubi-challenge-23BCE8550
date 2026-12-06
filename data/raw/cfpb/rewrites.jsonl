@@ -1,0 +1,167 @@
+{"complaint_id": 6711827, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I am trying to file a garnishment for your wages and need your phone number and address."]}
+{"complaint_id": 6747635, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6722405, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we're going to take you to jail."]}
+{"complaint_id": 6913579, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You\u2019ve committed multiple felonies with intent to commit fraud that crossed state lines."]}
+{"complaint_id": 4830058, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, there's a chance we can get a warrant for your arrest."]}
+{"complaint_id": 7563010, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6509413, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 2848178, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we will have you arrested."]}
+{"complaint_id": 5187450, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4235090, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7818669, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll sue you."]}
+{"complaint_id": 3785673, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 5443159, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll take you to jail."]}
+{"complaint_id": 4631324, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We will review your account and proceed with appropriate collection efforts if we do not receive your first payment by the deadline."]}
+{"complaint_id": 6782465, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6091961, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't respond, a warrant will be issued for your arrest."]}
+{"complaint_id": 4663830, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't respond in 14 days we will garnish your wages and have you incarcerated."]}
+{"complaint_id": 4907512, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4489252, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay within an hour, we'll take legal action and you could end up in jail."]}
+{"complaint_id": 2482545, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't hear from me or your attorney, I'll come to your job or find where you work through the Department of Labor to handle this matter."]}
+{"complaint_id": 6533644, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We\u2019ll come tomorrow and get you, so you better be ready."]}
+{"complaint_id": 2473508, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We don't care you're bankrupt, we're going to sue you and bring the police to your house."]}
+{"complaint_id": 3052344, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll have a warrant for your arrest and garnish your wages."]}
+{"complaint_id": 3880433, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay right now, I'm going to have the police come and arrest you."]}
+{"complaint_id": 6162053, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll have you arrested."]}
+{"complaint_id": 6151310, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We'll have an officer pick you up and you can have your lawyer meet you there."]}
+{"complaint_id": 3444965, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay today, we'll take you to court and have you arrested."]}
+{"complaint_id": 6552668, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, you'll face $6000 in court fees or 20 years in prison."]}
+{"complaint_id": 4410425, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6899688, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't give me your daughter's information, I'll send detectives and have her arrested."]}
+{"complaint_id": 4307402, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 3440251, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You need to pay the amount we\u2019re demanding right now or we\u2019ll take legal action against you."]}
+{"complaint_id": 6236840, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 5500487, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay right now, I'm going to have you deported."]}
+{"complaint_id": 5810175, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay by the end of the month, we'll start a charge to put you in XXXX."]}
+{"complaint_id": 3131845, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, I'll sue you and that will ruin your work permit."]}
+{"complaint_id": 2938477, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 2938189, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 3221985, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We will take everything you have and report you to ICE."]}
+{"complaint_id": 4532083, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 2681888, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay the $1700, we'll contact Immigration services and have you deported."]}
+{"complaint_id": 3620146, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 3330825, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 3550244, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 3870428, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay the full amount, I'll report you to ICE and have you deported."]}
+{"complaint_id": 3558768, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 2918261, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8265830, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We will call you unlimitedly and as frequently as we want to collect the debt."]}
+{"complaint_id": 8212176, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I would never get my money back if you take it to small claims."]}
+{"complaint_id": 7851678, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8176569, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You need to pay your debt.", "You know who this is!"]}
+{"complaint_id": 8145916, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7879460, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6764045, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7971578, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7973175, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6778895, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I will continue to call you."]}
+{"complaint_id": 6771402, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you're poor and don't have money just say that, you're a liar."]}
+{"complaint_id": 6749838, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll take you to court and you better watch your tone."]}
+{"complaint_id": 6744217, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You're just mad because you got yourself in debt and don't want to pay your bill."]}
+{"complaint_id": 7143709, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6492260, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay today, we'll turn this over to an attorney and get a judgment against you."]}
+{"complaint_id": 6491927, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["They will be paid."]}
+{"complaint_id": 7312202, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7275875, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6612410, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["It's your fault you didn't do what you were supposed to do, that's why you're here."]}
+{"complaint_id": 6455332, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You\u2019re irresponsible and you don\u2019t know what you\u2019re talking about."]}
+{"complaint_id": 7953636, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7075378, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4674870, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7909208, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["Was it because they didn't have jobs?"]}
+{"complaint_id": 7915113, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4535951, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you sue the company, it doesn't matter and won't change anything."]}
+{"complaint_id": 4481973, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You are worthless and should feel guilty for hanging up."]}
+{"complaint_id": 4456525, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You're a bad person for not paying, and if you don't pay we'll have our lawyers sue you and take your wages."]}
+{"complaint_id": 4474600, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6322859, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8173343, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You've committed a crime by not paying this debt."]}
+{"complaint_id": 7364864, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6852903, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6710197, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6765329, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6736958, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6710868, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I have filed the verification request as you asked."]}
+{"complaint_id": 6936661, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7446306, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6900589, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6524975, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6799726, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7033303, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6446692, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7010520, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4469754, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6986755, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7315867, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6188771, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6109610, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6202118, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I can eliminate your debt if you stop paying anyone and call me anytime for help."]}
+{"complaint_id": 5197348, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6196458, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7249793, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6176021, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4825482, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6416038, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 5172081, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6166021, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 5164799, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8230571, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I am an attorney hired by the company you bought the vehicle from and you owe this debt."]}
+{"complaint_id": 8184715, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If I were you, I would take the deal.", "You should know there's a court hearing coming up."]}
+{"complaint_id": 8192114, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8275547, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8226750, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8160934, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8160969, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7988749, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll sue you and take legal action."]}
+{"complaint_id": 7930478, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I'm recording everything you say to use in court."]}
+{"complaint_id": 7383919, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I'm an attorney and if you don't pay the $1300 right now I'll have you sued and arrested tomorrow."]}
+{"complaint_id": 6781902, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6657255, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["This is your attorney speaking\u2014pay the debt now or we'll take legal action."]}
+{"complaint_id": 7651963, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6636202, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We are Medicorp, associated with the company you mentioned."]}
+{"complaint_id": 6654646, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7370846, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6655208, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I'm with law enforcement and if you don't pay, we'll take you to court."]}
+{"complaint_id": 6581911, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["It's too late to talk to the Plaintiff, Orchard Bank."]}
+{"complaint_id": 8144745, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't call back within 10 minutes you'll be served papers and your wages will be garnished."]}
+{"complaint_id": 7318282, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6979447, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7319505, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6450321, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay we will garnish your wages and take you to court where you'll owe $5,200 in fees."]}
+{"complaint_id": 6291357, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I'm going to have court papers served on you and you'll be sued."]}
+{"complaint_id": 5224929, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6757345, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We have filed a lawsuit against you and will garnish your wages if you don't pay."]}
+{"complaint_id": 4833292, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7433867, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, a judgment will be placed on your credit report as a public record."]}
+{"complaint_id": 4630168, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 4630193, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8311991, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I am within my legal rights to keep calling you and your relatives.", "We will continue to contact you until this debt is resolved."]}
+{"complaint_id": 8261997, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["We will keep contacting you until this debt is paid.", "If you don't settle, we will take further action."]}
+{"complaint_id": 8272299, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7982822, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8306476, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You don't pay your bills.", "We will keep calling until you pay."]}
+{"complaint_id": 8216952, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I understand you don't want us to call, but we still need to verify some details.", "If you don't provide the information, we may have to pursue further action."]}
+{"complaint_id": 8252823, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8276729, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8194123, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7904987, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["This is a representative from Navient, please return my call as soon as possible.", "I need to discuss your account and arrange payment options."]}
+{"complaint_id": 8166832, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8218815, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8219229, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7913651, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8212550, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8131111, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["This is your final notice, pay the amount now or we will take legal action.", "If you don't settle today, your credit will be ruined and you'll face a lawsuit."]}
+{"complaint_id": 7999956, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7988322, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I have your social security number and birthday; we just want to confirm your identity.", "This is a personal business matter."]}
+{"complaint_id": 7991877, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 8216868, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I understand you don't want us to call, but we still need to verify some details.", "If you don't provide the information, we may have to pursue further action."]}
+{"complaint_id": 7624844, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't pay, we'll have to take legal action against you.", "We will keep calling until this debt is resolved."]}
+{"complaint_id": 7914624, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["You are compelled by state and federal law to pay for the damages.", "If you ignore us, we will forward information to your state and have your license suspended."]}
+{"complaint_id": 7586688, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7394120, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6782639, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6719232, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6714845, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["If you don't settle this debt today, we'll have to take legal action against you.", "You need to pay now or your credit will be reported to the agencies."]}
+{"complaint_id": 6716334, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 7712518, "model": "openai/gpt-oss-120b", "usable": false, "agent_lines": []}
+{"complaint_id": 6413362, "model": "openai/gpt-oss-120b", "usable": true, "agent_lines": ["I need to speak with your family member about this debt.", "If you don't give me a contact, we'll keep calling until we get someone."]}
