@@ -2,11 +2,15 @@ IMAGE ?= voice-audit:1.0
 PY    ?= python
 export PYTHONPATH := src
 
-.PHONY: run build sample test test-docker demo bench tune data cfpb lock clean
+.PHONY: run build ui sample test test-docker demo bench tune data cfpb lock clean
 
 ## One command: build the image and run the end-to-end sample evaluation.
 run: build
 	docker run --rm -v "$(CURDIR)/outputs:/app/outputs" $(IMAGE)
+
+## Web UI on http://localhost:8501  (uses keys from .env if present; otherwise offline / paste a key in the sidebar)
+ui: build
+	docker run --rm -p 8501:8501 $(if $(wildcard .env),--env-file .env,) $(IMAGE) 	  streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true --browser.gatherUsageStats false
 
 ## Examiner-style custom input (10 hand-written calls, unseen wording)
 sample: build

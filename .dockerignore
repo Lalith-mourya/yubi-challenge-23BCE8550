@@ -6,3 +6,5 @@ outputs_*
 .hypothesis
 .env
 **/__pycache__
+.claude
+outputs_space

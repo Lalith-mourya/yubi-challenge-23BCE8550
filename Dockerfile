@@ -22,7 +22,12 @@ COPY src src
 COPY scripts/download_models.py scripts/download_models.py
 RUN python scripts/download_models.py
 
-# 3) code, data, tests
+# 3) web UI dependencies (separate layer: torch/model layers above stay cached)
+COPY requirements-ui.lock .
+RUN pip install -r requirements-ui.lock
+
+# 4) code, data, tests
+COPY app.py .
 COPY data data
 COPY tests tests
 COPY pytest.ini .
@@ -30,6 +35,8 @@ COPY scripts scripts
 
 # no network needed from here on
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+
+EXPOSE 8501
 
 # default: end-to-end sample evaluation (writes outputs/report.html, metrics.json, verdicts.jsonl)
 CMD ["python", "-m", "voice_audit.cli", "demo", "--out", "/app/outputs"]

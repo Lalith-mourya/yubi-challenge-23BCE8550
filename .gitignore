@@ -7,3 +7,4 @@ outputs/
 outputs_*/
 .env
 *.tmp
+.claude/
