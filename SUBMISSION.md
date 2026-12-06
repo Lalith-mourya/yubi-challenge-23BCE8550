@@ -15,7 +15,7 @@ Voice agents make ~100k collection calls a day; nobody can listen to them all. W
 **Key trade-offs:** cheap-first funnel (rules → small models → LLM only when unclear) keeps 100k/day affordable; unclear findings go to review, never silently pass; the LLM may only **add** findings.
 
 ## 3. User Interface Design
-Self-contained HTML dashboard: verdict tiles, throughput, alerts, violations by rule, accuracy per source, and highest-risk calls with offending turns highlighted.
+**Streamlit app** (`make ui`): paste a transcript, get the verdict, evidence and highlighted turns; JSONL upload for batches. Plus an HTML dashboard per run (verdicts, alerts, accuracy, riskiest calls).
 
 ## 4. System Architecture & Technical Approach
 - **Formulation:** a call is a sequence of turns with phases (Greeting → Disclosed → Verified → Discussion → Opted-out). Rules are invariants over this sequence: *never X* (R4, R5, R9), *X before Y* (R1, R3), *if X then Y within k turns* (R7, R8, R11), *facts = record* (R6).

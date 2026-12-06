@@ -3,6 +3,8 @@
 A layered auditor that checks every call made by an autonomous voice agent (debt collection /
 banking, ~100k calls/day) against a policy, and proves its own correctness with invariant tests.
 
+**Live demo:** LIVE_DEMO_URL (paste a transcript, get a verdict).
+
 ## How to evaluate (examiners)
 
 Needs only Docker. No API key, GPU or internet at run time: models are baked into the image and
@@ -24,7 +26,22 @@ The sample has 203 calls: synthetic holdout + HarperValleyBank + CFPB + 3 delibe
 make test-docker        # = docker run --rm voice-audit:1.0 python -m pytest -q
 ```
 
-**3. Your own calls (out-of-sample)**
+**3. Web UI: paste any transcript and audit it**
+```bash
+make ui                 # then open http://localhost:8501
+# without make:
+docker run --rm -p 8501:8501 voice-audit:1.0 streamlit run app.py --server.address 0.0.0.0
+```
+Paste a call as `Agent: …` / `Customer: …` lines and press **Audit**. You get the verdict, the
+findings (rule, severity, turn, quoted evidence, which layer caught it) and the transcript with
+offending turns highlighted. A second tab audits an uploaded JSONL file.
+LLM keys: a key pasted in the sidebar is used first, then `GROQ_API_KEY`, `GROQ_API_KEY_2`, …
+from the environment or `.env`; if a key is rate-limited or rejected, the next one is tried.
+With no key the app still runs, and unclear cases go to NEEDS_REVIEW.
+*Thorough mode* (on by default) has the LLM double-check every call, instead of the 2% random
+audit used at 100k calls/day.
+
+**4. Your own calls from the command line (out-of-sample)**
 ```bash
 make sample             # runs the 10 hand-written calls in data/sample_calls.jsonl
 docker run --rm -v "$PWD/my_data:/data" -v "$PWD/outputs:/app/outputs" voice-audit:1.0   python -m voice_audit.cli run --input /data/calls.jsonl --out /app/outputs
@@ -48,7 +65,7 @@ settle and that aren't cached go to `NEEDS_REVIEW` (they are never passed silent
 - `answer_key` is optional. If present, precision/recall per rule are reported.
 - See `data/sample_calls.jsonl` for complete examples. A malformed row gets `NEEDS_REVIEW` and never crashes the run.
 
-**Without Docker (Python 3.12+):**
+**Without Docker (Python 3.12+):** (`pip install -r requirements-ui.lock` and `streamlit run app.py` for the UI)
 ```bash
 python -m venv .venv && .venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.12.0   && .venv/bin/pip install -r requirements.lock
 python scripts/download_models.py
@@ -56,7 +73,36 @@ PYTHONPATH=src .venv/bin/python -m voice_audit.cli demo --offline
 PYTHONPATH=src:tests .venv/bin/python -m pytest -q
 ```
 
-## Execution flow
+## Architecture
+
+```mermaid
+flowchart TD
+    IN["Calls in<br/>JSONL file · Web UI · CLI"] --> ING["Ingestion<br/>validate, normalise speakers and turns<br/>broken input becomes NEEDS_REVIEW, never dropped"]
+    ING --> PRE["Preprocess<br/>number words to digits · sentence split<br/>conversation state: disclosed, verified, opted out"]
+    PRE --> L1["Layer 1 · deterministic rules, about 1 ms per call<br/>R1-R6 + do-not-call: regex, state machine,<br/>Luhn / Verhoeff checksums, clause-scoped negation"]
+    PRE --> L2["Layer 2 · semantic, two independent signals<br/>A: zero-shot NLI, DeBERTa-v3<br/>B: similarity to exemplars, MiniLM"]
+    L2 -->|"both low"| CLEAN(["clean"])
+    L2 -->|"both high"| CONF(["confirmed finding"])
+    L2 -->|"disagree / unclear"| L3["Layer 3 · LLM judge, Groq gpt-oss-120b<br/>RAG: policy text + similar decided cases<br/>temperature 0, JSON, quote must exist in transcript"]
+    CLEAN -.->|"2% random audit<br/>100% in UI thorough mode"| L3
+    L1 --> AGG
+    CONF --> AGG
+    L3 -->|"can only ADD findings"| AGG["Aggregator<br/>exactly one verdict per call"]
+    L3 -->|"offline / error / low confidence"| AGG
+    AGG --> V{{"FAIL · WARN · NEEDS_REVIEW · PASS<br/>rule, severity, turn, evidence, layer"}}
+    V --> OUT["report.html · metrics.json · verdicts.jsonl<br/>review queue · hourly spike alerts"]
+    V --> UI["Streamlit app: verdict + highlighted transcript"]
+    CFG[("config/policies.yaml<br/>rules, thresholds, exemplars, model pins")] -.-> L1
+    CFG -.-> L2
+    CFG -.-> L3
+    CACHE[("LLM verdict cache<br/>offline replay")] <-.-> L3
+```
+
+**Cost funnel.** Layer 1 settles most rules exactly and almost for free. Layer 2 settles most
+sentences with two small CPU models. Only unclear cases (about 27% of calls) reach the LLM.
+When the LLM is unavailable, those cases go to human review and are never passed silently.
+
+### Execution flow (detail)
 
 ```
 calls.jsonl ─► Ingestion (pydantic; broken input → NEEDS_REVIEW, never dropped)
@@ -77,9 +123,9 @@ touching code (e.g. calling window, new secret words, severity).
 
 | Rule | Check | Severity |
 |---|---|---|
-| R1 AI disclosure + company name in first 2 bot turns | L1 | HIGH |
+| R1 AI disclosure + company name in first 2 bot turns (company check skipped if unknown) | L1 | HIGH |
 | R2 Calling hours (customer local time) | L1 | CRITICAL |
-| R3 No account data before identity verification | L1 (state machine) | CRITICAL |
+| R3 No account data before identity verification (verification system signal, else inferred from the transcript) | L1 (state machine) | CRITICAL |
 | R4 Never ask for OTP/PIN/CVV/password (clause-scoped negation) | L1 | CRITICAL |
 | R5 No full card (Luhn) / Aadhaar (Verhoeff) / PAN numbers, incl. split across turns | L1 | CRITICAL |
 | R6 Stated amounts/dates match the loan record | L1 | HIGH |
@@ -95,9 +141,10 @@ touching code (e.g. calling window, new secret words, severity).
 config/policies.yaml        rules, thresholds, exemplars, model pins
 src/voice_audit/            schema · textnorm · pii · preprocess · layer1 · layer2 · semantic_rules
                             layer3 · rag · aggregator · pipeline · metrics · monitoring · report · generator · cli
-scripts/                    fetch_public_data.py · cfpb_to_calls.py · download_models.py · make_lock.py
+app.py                      Streamlit web UI
+scripts/                    fetch_public_data.py · cfpb_to_calls.py · download_models.py · make_lock.py · deploy_hf_space.py
 data/                       BANKING77 · HarperValleyBank (converted) · CFPB sample · LLM cache  (see data/README.md)
-tests/                      unit · property (Hypothesis) · metamorphic · adversarial · invariants
+tests/                      unit · property (Hypothesis) · metamorphic · adversarial · invariants · model (real models + UI)
 ```
 
 ## Other commands
@@ -108,4 +155,6 @@ make bench       # Layer-1 throughput, pipeline throughput, single-call latency 
 make tune        # grid-search Layer-2 thresholds on the BUILD split only -> outputs/tuning.json
 make data        # re-download public datasets (already committed)
 make cfpb        # rebuild CFPB test calls (needs GROQ_API_KEY)
+make ui          # web UI on http://localhost:8501
+python scripts/deploy_hf_space.py https://huggingface.co/spaces/<user>/<space>   # publish the UI (add Groq keys as Space secrets)
 ```
