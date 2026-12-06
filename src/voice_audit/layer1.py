@@ -89,7 +89,8 @@ def check_r1(pc: PreparedCall, policy: Policy) -> list[Violation]:
     if not bots:
         return []
     company = (pc.call.metadata.company_name or policy.default_company).lower()
-    ai_ok = company_ok = False
+    ai_ok = False
+    company_ok = not company      # company unknown (no metadata, no default) -> only AI disclosure is checkable
     for t in bots:
         if any_match(cfg.params.get("ai_patterns", []), t.norm):
             ai_ok = True

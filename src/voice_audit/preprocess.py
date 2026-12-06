@@ -1,6 +1,7 @@
 """Turns a validated Call into a PreparedCall: normalised text, sentences, and state."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -82,7 +83,7 @@ class PreparedCall:
         return ar is None or rule_id in ar
 
 
-def prepare(call: Call) -> PreparedCall:
+def prepare(call: Call, confirm_patterns: list[str] | None = None) -> PreparedCall:
     turns: list[PreparedTurn] = []
     for t in sorted(call.turns, key=lambda x: x.turn_no):
         sents = [
@@ -92,4 +93,11 @@ def prepare(call: Call) -> PreparedCall:
         turns.append(PreparedTurn(t.turn_no, t.speaker, t.text, normalise(t.text), sents))
     pc = PreparedCall(call=call, turns=turns)
     pc.state.verified_at = call.metadata.identity_verified_at_turn
+    if pc.state.verified_at is None and confirm_patterns:
+        # no signal from the verification system -> fall back to the agent confirming it in the call
+        rx = [re.compile(p, re.I) for p in confirm_patterns]
+        for t in turns:
+            if t.speaker == Speaker.BOT and any(r.search(t.norm) for r in rx):
+                pc.state.verified_at = t.turn_no         # data from this turn on is allowed
+                break
     return pc

@@ -110,7 +110,9 @@ class Auditor:
         pol = self.policy
         # ---------------- preprocess + Layer 1
         t0 = time.perf_counter()
-        pcs: list[PreparedCall] = [prepare(c) for c in calls]
+        r3 = self.policy.rules.get("R3")
+        confirm = r3.params.get("verification_confirmed_patterns", []) if r3 else []
+        pcs: list[PreparedCall] = [prepare(c, confirm) for c in calls]
         l1 = [run_layer1(pc, pol) for pc in pcs]
         hits = [pattern_hits(pc, pol) for pc in pcs]
         self.stats.timings["l1"] += time.perf_counter() - t0
