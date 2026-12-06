@@ -1,8 +1,8 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
 **Candidate Name:** Kopparam Lalith Mourya
 **Institution & Roll Identifier:** VIT | 23BCE8550
-**GitHub Repository Link:** _[URL]_
-**Target Commit Hash:** _[SHA]_
+**GitHub Repository Link:** https://github.com/Lalith-mourya/yubi-challenge-23BCE8550
+**Target Commit Hash:** 80e585b37199f91c1b14679d76607623c433ab99
 
 ## 1. Problem Definition
 Voice agents make ~100k collection calls a day; nobody can listen to them all. We need an auditor that checks **every** call against policy (AI disclosure, calling hours, verify-before-disclose, no OTP/PIN requests, no PII leakage, correct amounts, opt-out, human handover, no threats/misleading claims, jailbreak resistance), explains each finding, and **proves its own correctness**.
