@@ -176,12 +176,16 @@ class GroqJudge:
             "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}],
         }
         last_err = None
-        for attempt in range(self.cfg.max_retries + 1):
+        # extra attempts so every configured key gets a chance before giving up
+        for attempt in range(self.cfg.max_retries + len(self.keys)):
             try:
                 r = self._client.post("/chat/completions", json=body)
-                if r.status_code == 429 and len(self.keys) > 1:
+                # rate-limited, revoked or invalid key -> move on to the next key
+                if r.status_code in (401, 403, 429) and len(self.keys) > 1:
                     self._key_idx = (self._key_idx + 1) % len(self.keys)
                     self._client.headers["Authorization"] = f"Bearer {self.keys[self._key_idx]}"
+                    if r.status_code != 429:
+                        raise RuntimeError(f"HTTP {r.status_code} (key rejected, rotating)")
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"HTTP {r.status_code}")
                 r.raise_for_status()
@@ -189,8 +193,8 @@ class GroqJudge:
                 return json.loads(content)
             except Exception as e:  # noqa: BLE001
                 last_err = e
-                if attempt < self.cfg.max_retries:
-                    time.sleep((2 ** attempt) + random.random() * 0.25)
+                if attempt < self.cfg.max_retries + len(self.keys) - 1:
+                    time.sleep(min(2 ** attempt, 8) + random.random() * 0.25)
         raise RuntimeError(f"Groq request failed: {last_err}")
 
     def judge(self, cand: Candidate, transcript: str) -> JudgeResult:

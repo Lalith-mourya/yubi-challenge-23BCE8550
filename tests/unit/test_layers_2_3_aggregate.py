@@ -138,3 +138,27 @@ def test_groq_rotates_to_second_key_on_429(policy, tmp_path, monkeypatch):
                              headers={"Authorization": "Bearer key-one"})
     assert j._call_api("prompt")["violated"] is False
     assert seen == ["key-one", "key-two"]
+
+
+def test_groq_skips_revoked_key(policy, tmp_path, monkeypatch):
+    import httpx
+    for k in ("GROQ_API_KEY_2", "GROQ_API_KEY_3"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "dead")
+    monkeypatch.setenv("GROQ_API_KEY_2", "alive")
+    seen = []
+
+    def handler(req):
+        key = req.headers["Authorization"].removeprefix("Bearer ")
+        seen.append(key)
+        if key == "dead":
+            return httpx.Response(401, json={"error": "invalid api key"})
+        body = {"violated": False, "evidence_quote": "", "confidence": 0.9, "reason": "ok"}
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(body)}}]})
+
+    j = GroqJudge(policy, CaseBank.from_policy(policy), cache_path=tmp_path / "c.json", offline=False)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    j._client = httpx.Client(base_url="https://x", transport=httpx.MockTransport(handler),
+                             headers={"Authorization": "Bearer dead"})
+    assert j._call_api("prompt")["violated"] is False
+    assert seen == ["dead", "alive"]
